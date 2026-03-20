@@ -76,7 +76,7 @@ vi.mock("../daemon/service.js", () => ({
 
 vi.mock("../daemon/program-args.js", () => ({
   resolveGatewayProgramArguments: async () => ({
-    programArguments: ["/bin/node", "cli", "gateway", "--port", "18789"],
+    programArguments: ["/bin/node", "cli", "gateway", "--port", "18889"],
   }),
 }));
 
@@ -148,7 +148,7 @@ describe("gateway-cli coverage", () => {
         host: "studio.openclaw.internal",
         lanHost: "studio.local",
         tailnetDns: "studio.tailnet.ts.net",
-        gatewayPort: 18789,
+        gatewayPort: 18889,
         sshPort: 22,
       },
     ]);
@@ -192,7 +192,7 @@ describe("gateway-cli coverage", () => {
     await expectGatewayExit([
       "gateway",
       "--port",
-      "18789",
+      "18889",
       "--token",
       "test-token",
       "--force",
@@ -206,7 +206,7 @@ describe("gateway-cli coverage", () => {
     await expectGatewayExit([
       "gateway",
       "--port",
-      "18789",
+      "18889",
       "--token",
       "test-token",
       "--allow-unconfigured",

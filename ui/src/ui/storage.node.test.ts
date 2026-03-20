@@ -94,7 +94,7 @@ describe("loadSettings default gateway URL derivation", () => {
   it("infers base path from nested pathname when configured base path is not set", async () => {
     setTestLocation({
       protocol: "http:",
-      host: "gateway.example:18789",
+      host: "gateway.example:18889",
       pathname: "/apps/openclaw/chat",
     });
 

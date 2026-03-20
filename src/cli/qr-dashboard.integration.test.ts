@@ -4,7 +4,7 @@ import { captureEnv } from "../test-utils/env.js";
 
 const loadConfigMock = vi.hoisted(() => vi.fn());
 const readConfigFileSnapshotMock = vi.hoisted(() => vi.fn());
-const resolveGatewayPortMock = vi.hoisted(() => vi.fn(() => 18789));
+const resolveGatewayPortMock = vi.hoisted(() => vi.fn(() => 18889));
 const copyToClipboardMock = vi.hoisted(() => vi.fn(async () => false));
 
 const runtimeLogs: string[] = [];
@@ -53,7 +53,7 @@ function createGatewayTokenRefFixture() {
     gateway: {
       bind: "custom",
       customBindHost: "gateway.local",
-      port: 18789,
+      port: 18889,
       auth: {
         mode: "token",
         token: {
@@ -135,7 +135,7 @@ describe("cli integration: qr + dashboard token SecretRef", () => {
     const setupCode = runtimeLogs.at(-1);
     expect(setupCode).toBeTruthy();
     const payload = decodeSetupCode(setupCode ?? "");
-    expect(payload.url).toBe("ws://gateway.local:18789");
+    expect(payload.url).toBe("ws://gateway.local:18889");
     expect(payload.bootstrapToken).toBeTruthy();
     expect(payload.token).toBeUndefined();
     expect(runtimeErrors).toEqual([]);
@@ -144,7 +144,7 @@ describe("cli integration: qr + dashboard token SecretRef", () => {
     runtimeErrors.length = 0;
     await runCli(["dashboard", "--no-open"]);
     const joined = runtimeLogs.join("\n");
-    expect(joined).toContain("Dashboard URL: http://127.0.0.1:18789/");
+    expect(joined).toContain("Dashboard URL: http://127.0.0.1:18889/");
     expect(joined).not.toContain("#token=");
     expect(joined).toContain(
       "Token auto-auth is disabled for SecretRef-managed gateway.auth.token",
@@ -171,7 +171,7 @@ describe("cli integration: qr + dashboard token SecretRef", () => {
     runtimeErrors.length = 0;
     await runCli(["dashboard", "--no-open"]);
     const joined = runtimeLogs.join("\n");
-    expect(joined).toContain("Dashboard URL: http://127.0.0.1:18789/");
+    expect(joined).toContain("Dashboard URL: http://127.0.0.1:18889/");
     expect(joined).not.toContain("#token=");
     expect(joined).toContain("Token auto-auth unavailable");
     expect(joined).toContain("Set OPENCLAW_GATEWAY_TOKEN");

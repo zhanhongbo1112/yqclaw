@@ -156,7 +156,7 @@ describe("redactConfigSnapshot", () => {
   it("preserves non-sensitive fields", () => {
     const snapshot = makeSnapshot({
       ui: { seamColor: "#0088cc" },
-      gateway: { port: 18789 },
+      gateway: { port: 18889 },
       models: { providers: { openai: { baseUrl: "https://api.openai.com" } } },
     });
     const result = redactConfigSnapshot(snapshot);
@@ -968,7 +968,7 @@ describe("restoreRedactedValues", () => {
     };
     const original = {
       ui: { seamColor: "#0088cc" },
-      gateway: { port: 18789, auth: { token: "real-secret" } },
+      gateway: { port: 18889, auth: { token: "real-secret" } },
     };
     const result = restoreRedactedValues(incoming, original) as typeof incoming;
     expect(result.ui.seamColor).toBe("#ff0000");
@@ -1048,7 +1048,7 @@ describe("restoreRedactedValues", () => {
 
   it("round-trips config through redact → restore", () => {
     const originalConfig = {
-      gateway: { auth: { token: "gateway-auth-secret-token-value" }, port: 18789 },
+      gateway: { auth: { token: "gateway-auth-secret-token-value" }, port: 18889 },
       channels: {
         slack: { botToken: "fake-slack-token-placeholder-value" },
         telegram: {

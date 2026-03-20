@@ -317,7 +317,7 @@ describe("applySettingsFromUrl", () => {
     const host = createHost("chat");
     host.settings = {
       ...host.settings,
-      gatewayUrl: "ws://localhost:18789",
+      gatewayUrl: "ws://localhost:18889",
       token: "",
       sessionKey: "agent:test_old:main",
       lastActiveSessionKey: "agent:test_old:main",
@@ -338,7 +338,7 @@ describe("applySettingsFromUrl", () => {
     const host = createHost("chat");
     host.settings = {
       ...host.settings,
-      gatewayUrl: "ws://localhost:18789",
+      gatewayUrl: "ws://localhost:18889",
       token: "",
       sessionKey: "agent:test_old:main",
       lastActiveSessionKey: "agent:test_old:main",
@@ -354,12 +354,12 @@ describe("applySettingsFromUrl", () => {
 
   it("does not reset the current gateway session when a different gateway is pending confirmation", () => {
     setTestWindowUrl(
-      "https://control.example/chat?gatewayUrl=ws%3A%2F%2Fgateway-b.example%3A18789#token=test-token",
+      "https://control.example/chat?gatewayUrl=ws%3A%2F%2Fgateway-b.example%3A18889#token=test-token",
     );
     const host = createHost("chat");
     host.settings = {
       ...host.settings,
-      gatewayUrl: "ws://gateway-a.example:18789",
+      gatewayUrl: "ws://gateway-a.example:18889",
       token: "",
       sessionKey: "agent:test_old:main",
       lastActiveSessionKey: "agent:test_old:main",
@@ -371,7 +371,7 @@ describe("applySettingsFromUrl", () => {
     expect(host.sessionKey).toBe("agent:test_old:main");
     expect(host.settings.sessionKey).toBe("agent:test_old:main");
     expect(host.settings.lastActiveSessionKey).toBe("agent:test_old:main");
-    expect(host.pendingGatewayUrl).toBe("ws://gateway-b.example:18789");
+    expect(host.pendingGatewayUrl).toBe("ws://gateway-b.example:18889");
     expect(host.pendingGatewayToken).toBe("test-token");
   });
 });

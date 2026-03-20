@@ -29,7 +29,7 @@ describe("extractConfigSummary", () => {
             password: { source: "env", provider: "default", id: "OPENCLAW_GATEWAY_PASSWORD" },
           },
           remote: {
-            url: "wss://remote.example:18789",
+            url: "wss://remote.example:18889",
             token: { source: "env", provider: "default", id: "REMOTE_GATEWAY_TOKEN" },
             password: { source: "env", provider: "default", id: "REMOTE_GATEWAY_PASSWORD" },
           },
@@ -77,7 +77,7 @@ describe("resolveAuthForTarget", () => {
     return {
       id: "configRemote",
       kind: "configRemote" as const,
-      url: "wss://remote.example:18789",
+      url: "wss://remote.example:18889",
       active: true,
     };
   }
@@ -128,7 +128,7 @@ describe("resolveAuthForTarget", () => {
           {
             id: "localLoopback",
             kind: "localLoopback",
-            url: "ws://127.0.0.1:18789",
+            url: "ws://127.0.0.1:18889",
             active: true,
           },
           {},
@@ -189,7 +189,7 @@ describe("resolveAuthForTarget", () => {
       {
         id: "configRemote",
         kind: "configRemote",
-        url: "wss://remote.example:18789",
+        url: "wss://remote.example:18889",
         active: true,
       },
       {},
@@ -221,7 +221,7 @@ describe("resolveAuthForTarget", () => {
           {
             id: "localLoopback",
             kind: "localLoopback",
-            url: "ws://127.0.0.1:18789",
+            url: "ws://127.0.0.1:18889",
             active: true,
           },
           {},
@@ -240,7 +240,7 @@ describe("probe reachability classification", () => {
   it("treats missing-scope RPC failures as scope-limited and reachable", () => {
     const probe = {
       ok: false,
-      url: "ws://127.0.0.1:18789",
+      url: "ws://127.0.0.1:18889",
       connectLatencyMs: 51,
       error: "missing scope: operator.read",
       close: null,
@@ -258,7 +258,7 @@ describe("probe reachability classification", () => {
   it("keeps non-scope RPC failures as unreachable", () => {
     const probe = {
       ok: false,
-      url: "ws://127.0.0.1:18789",
+      url: "ws://127.0.0.1:18889",
       connectLatencyMs: 43,
       error: "unknown method: status",
       close: null,

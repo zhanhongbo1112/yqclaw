@@ -30,9 +30,9 @@ Use this page for day-1 startup and day-2 operations of the Gateway service.
   <Step title="Start the Gateway">
 
 ```bash
-openclaw gateway --port 18789
+openclaw gateway --port 18889
 # debug/trace mirrored to stdio
-openclaw gateway --port 18789 --verbose
+openclaw gateway --port 18889 --verbose
 # force-kill listener on selected port, then start
 openclaw gateway --force
 ```
@@ -79,7 +79,7 @@ Default mode is `gateway.reload.mode="hybrid"`.
 
 | Setting      | Resolution order                                              |
 | ------------ | ------------------------------------------------------------- |
-| Gateway port | `--port` → `OPENCLAW_GATEWAY_PORT` → `gateway.port` → `18789` |
+| Gateway port | `--port` → `OPENCLAW_GATEWAY_PORT` → `gateway.port` → `18889` |
 | Bind mode    | CLI/override → `gateway.bind` → `loopback`                    |
 
 ### Hot reload modes
@@ -111,10 +111,10 @@ Preferred: Tailscale/VPN.
 Fallback: SSH tunnel.
 
 ```bash
-ssh -N -L 18789:127.0.0.1:18789 user@host
+ssh -N -L 18889:127.0.0.1:18889 user@host
 ```
 
-Then connect clients to `ws://127.0.0.1:18789` locally.
+Then connect clients to `ws://127.0.0.1:18889` locally.
 
 <Warning>
 If gateway auth is configured, clients still must send auth (`token`/`password`) even over SSH tunnels.

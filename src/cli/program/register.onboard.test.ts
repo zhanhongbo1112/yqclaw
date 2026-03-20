@@ -104,11 +104,11 @@ describe("registerOnboardCommand", () => {
   });
 
   it("parses numeric gateway port and drops invalid values", async () => {
-    await runCli(["onboard", "--gateway-port", "18789"]);
+    await runCli(["onboard", "--gateway-port", "18889"]);
     expect(setupWizardCommandMock).toHaveBeenNthCalledWith(
       1,
       expect.objectContaining({
-        gatewayPort: 18789,
+        gatewayPort: 18889,
       }),
       runtime,
     );

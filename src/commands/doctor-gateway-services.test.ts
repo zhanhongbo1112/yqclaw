@@ -25,7 +25,7 @@ const mocks = vi.hoisted(() => ({
   auditGatewayServiceConfig: vi.fn(),
   buildGatewayInstallPlan: vi.fn(),
   resolveGatewayAuthTokenForService: vi.fn(),
-  resolveGatewayPort: vi.fn(() => 18789),
+  resolveGatewayPort: vi.fn(() => 18889),
   resolveIsNixMode: vi.fn(() => false),
   findExtraGatewayServices: vi.fn().mockResolvedValue([]),
   renderGatewayServiceCleanupHints: vi.fn().mockReturnValue([]),
@@ -122,7 +122,7 @@ const gatewayProgramArguments = [
   "/usr/local/bin/openclaw",
   "gateway",
   "--port",
-  "18789",
+  "18889",
 ];
 
 function setupGatewayTokenRepairScenario() {
@@ -242,7 +242,7 @@ describe("maybeRepairGatewayServiceConfig", () => {
         "/Users/test/Library/pnpm/global/5/node_modules/openclaw/dist/index.js",
         "gateway",
         "--port",
-        "18789",
+        "18889",
       ],
       environment: {},
     });
@@ -256,7 +256,7 @@ describe("maybeRepairGatewayServiceConfig", () => {
         "/Users/test/Library/pnpm/global/5/node_modules/.pnpm/openclaw@2026.3.12/node_modules/openclaw/dist/index.js",
         "gateway",
         "--port",
-        "18789",
+        "18889",
       ],
       environment: {},
     });
@@ -286,7 +286,7 @@ describe("maybeRepairGatewayServiceConfig", () => {
         "/opt/openclaw/../openclaw/dist/index.js",
         "gateway",
         "--port",
-        "18789",
+        "18889",
       ],
       environment: {},
     });
@@ -300,7 +300,7 @@ describe("maybeRepairGatewayServiceConfig", () => {
         "/opt/openclaw/dist/index.js",
         "gateway",
         "--port",
-        "18789",
+        "18889",
       ],
       environment: {},
     });
@@ -322,7 +322,7 @@ describe("maybeRepairGatewayServiceConfig", () => {
         "/Users/test/.nvm/versions/node/v22.0.0/lib/node_modules/openclaw/dist/index.js",
         "gateway",
         "--port",
-        "18789",
+        "18889",
       ],
       environment: {},
     });
@@ -336,7 +336,7 @@ describe("maybeRepairGatewayServiceConfig", () => {
         "/Users/test/Library/pnpm/global/5/node_modules/openclaw/dist/index.js",
         "gateway",
         "--port",
-        "18789",
+        "18889",
       ],
       environment: {},
     });

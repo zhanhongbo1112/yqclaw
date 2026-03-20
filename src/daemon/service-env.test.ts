@@ -263,7 +263,7 @@ describe("buildServiceEnvironment", () => {
   it("sets minimal PATH and gateway vars", () => {
     const env = buildServiceEnvironment({
       env: { HOME: "/home/user" },
-      port: 18789,
+      port: 18889,
     });
     expect(env.HOME).toBe("/home/user");
     if (process.platform === "win32") {
@@ -271,7 +271,7 @@ describe("buildServiceEnvironment", () => {
     } else {
       expect(env.PATH).toContain("/usr/bin");
     }
-    expect(env.OPENCLAW_GATEWAY_PORT).toBe("18789");
+    expect(env.OPENCLAW_GATEWAY_PORT).toBe("18889");
     expect(env.OPENCLAW_GATEWAY_TOKEN).toBeUndefined();
     expect(env.OPENCLAW_SERVICE_MARKER).toBe("openclaw");
     expect(env.OPENCLAW_SERVICE_KIND).toBe("gateway");
@@ -286,7 +286,7 @@ describe("buildServiceEnvironment", () => {
   it("forwards TMPDIR from the host environment", () => {
     const env = buildServiceEnvironment({
       env: { HOME: "/home/user", TMPDIR: "/var/folders/xw/abc123/T/" },
-      port: 18789,
+      port: 18889,
     });
     expect(env.TMPDIR).toBe("/var/folders/xw/abc123/T/");
   });
@@ -294,7 +294,7 @@ describe("buildServiceEnvironment", () => {
   it("falls back to os.tmpdir when TMPDIR is not set", () => {
     const env = buildServiceEnvironment({
       env: { HOME: "/home/user" },
-      port: 18789,
+      port: 18889,
     });
     expect(env.TMPDIR).toBe(os.tmpdir());
   });
@@ -302,7 +302,7 @@ describe("buildServiceEnvironment", () => {
   it("uses profile-specific unit and label", () => {
     const env = buildServiceEnvironment({
       env: { HOME: "/home/user", OPENCLAW_PROFILE: "work" },
-      port: 18789,
+      port: 18889,
     });
     expect(env.OPENCLAW_SYSTEMD_UNIT).toBe("openclaw-gateway-work.service");
     expect(env.OPENCLAW_WINDOWS_TASK_NAME).toBe("OpenClaw Gateway (work)");
@@ -321,7 +321,7 @@ describe("buildServiceEnvironment", () => {
         http_proxy: "http://proxy.local:7890",
         all_proxy: "socks5://proxy.local:1080",
       },
-      port: 18789,
+      port: 18889,
     });
 
     expect(env.HTTP_PROXY).toBe("http://proxy.local:7890");
@@ -337,7 +337,7 @@ describe("buildServiceEnvironment", () => {
         HOME: "C:\\Users\\alice",
         PATH: "C:\\Windows\\System32;C:\\Tools\\rg",
       },
-      port: 18789,
+      port: 18889,
       platform: "win32",
     });
 
@@ -423,7 +423,7 @@ describe("shared Node TLS env defaults", () => {
     {
       name: "gateway service env",
       build: (env: Record<string, string | undefined>, platform?: NodeJS.Platform) =>
-        buildServiceEnvironment({ env, port: 18789, platform }),
+        buildServiceEnvironment({ env, port: 18889, platform }),
     },
     {
       name: "node service env",

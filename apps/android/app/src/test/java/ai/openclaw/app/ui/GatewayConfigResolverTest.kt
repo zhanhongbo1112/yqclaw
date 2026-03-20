@@ -9,7 +9,7 @@ class GatewayConfigResolverTest {
   @Test
   fun resolveScannedSetupCodeAcceptsRawSetupCode() {
     val setupCode =
-      encodeSetupCode("""{"url":"wss://gateway.example:18789","bootstrapToken":"bootstrap-1"}""")
+      encodeSetupCode("""{"url":"wss://gateway.example:18889","bootstrapToken":"bootstrap-1"}""")
 
     val resolved = resolveScannedSetupCode(setupCode)
 
@@ -19,12 +19,12 @@ class GatewayConfigResolverTest {
   @Test
   fun resolveScannedSetupCodeAcceptsQrJsonPayload() {
     val setupCode =
-      encodeSetupCode("""{"url":"wss://gateway.example:18789","bootstrapToken":"bootstrap-1"}""")
+      encodeSetupCode("""{"url":"wss://gateway.example:18889","bootstrapToken":"bootstrap-1"}""")
     val qrJson =
       """
       {
         "setupCode": "$setupCode",
-        "gatewayUrl": "wss://gateway.example:18789",
+        "gatewayUrl": "wss://gateway.example:18889",
         "auth": "password",
         "urlSource": "gateway.remote.url"
       }
@@ -58,11 +58,11 @@ class GatewayConfigResolverTest {
   @Test
   fun decodeGatewaySetupCodeParsesBootstrapToken() {
     val setupCode =
-      encodeSetupCode("""{"url":"wss://gateway.example:18789","bootstrapToken":"bootstrap-1"}""")
+      encodeSetupCode("""{"url":"wss://gateway.example:18889","bootstrapToken":"bootstrap-1"}""")
 
     val decoded = decodeGatewaySetupCode(setupCode)
 
-    assertEquals("wss://gateway.example:18789", decoded?.url)
+    assertEquals("wss://gateway.example:18889", decoded?.url)
     assertEquals("bootstrap-1", decoded?.bootstrapToken)
     assertNull(decoded?.token)
     assertNull(decoded?.password)
@@ -71,7 +71,7 @@ class GatewayConfigResolverTest {
   @Test
   fun resolveGatewayConnectConfigPrefersBootstrapTokenFromSetupCode() {
     val setupCode =
-      encodeSetupCode("""{"url":"wss://gateway.example:18789","bootstrapToken":"bootstrap-1"}""")
+      encodeSetupCode("""{"url":"wss://gateway.example:18889","bootstrapToken":"bootstrap-1"}""")
 
     val resolved =
       resolveGatewayConnectConfig(
@@ -85,7 +85,7 @@ class GatewayConfigResolverTest {
       )
 
     assertEquals("gateway.example", resolved?.host)
-    assertEquals(18789, resolved?.port)
+    assertEquals(18889, resolved?.port)
     assertEquals(true, resolved?.tls)
     assertEquals("bootstrap-1", resolved?.bootstrapToken)
     assertNull(resolved?.token?.takeIf { it.isNotEmpty() })

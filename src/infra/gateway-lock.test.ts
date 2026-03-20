@@ -244,7 +244,7 @@ describe("gateway lock", () => {
       pollIntervalMs: 5,
       staleMs: 10_000,
       platform: "darwin",
-      port: 18789,
+      port: 18889,
     });
     expect(lock).not.toBeNull();
     await lock?.release();
@@ -262,7 +262,7 @@ describe("gateway lock", () => {
         pollIntervalMs: 2,
         staleMs: 10_000,
         platform: "darwin",
-        port: 18789,
+        port: 18889,
       });
       await expect(pending).rejects.toBeInstanceOf(GatewayLockError);
     } finally {

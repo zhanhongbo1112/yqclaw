@@ -154,7 +154,7 @@ describe("GatewayBrowserClient", () => {
 
   it("prefers explicit shared auth over cached device tokens", async () => {
     const client = new GatewayBrowserClient({
-      url: "ws://127.0.0.1:18789",
+      url: "ws://127.0.0.1:18889",
       token: "shared-auth-token",
     });
 
@@ -185,7 +185,7 @@ describe("GatewayBrowserClient", () => {
   it("sends explicit shared token on insecure first connect without cached device fallback", async () => {
     stubInsecureCrypto();
     const client = new GatewayBrowserClient({
-      url: "ws://gateway.example:18789",
+      url: "ws://gateway.example:18889",
       token: "shared-auth-token",
     });
 
@@ -218,7 +218,7 @@ describe("GatewayBrowserClient", () => {
   it("sends explicit shared password on insecure first connect without cached device fallback", async () => {
     stubInsecureCrypto();
     const client = new GatewayBrowserClient({
-      url: "ws://gateway.example:18789",
+      url: "ws://gateway.example:18889",
       password: "shared-password", // pragma: allowlist secret
     });
 
@@ -250,7 +250,7 @@ describe("GatewayBrowserClient", () => {
 
   it("uses cached device tokens only when no explicit shared auth is provided", async () => {
     const client = new GatewayBrowserClient({
-      url: "ws://127.0.0.1:18789",
+      url: "ws://127.0.0.1:18889",
     });
 
     client.start();
@@ -279,7 +279,7 @@ describe("GatewayBrowserClient", () => {
   it("retries once with device token after token mismatch when shared token is explicit", async () => {
     vi.useFakeTimers();
     const client = new GatewayBrowserClient({
-      url: "ws://127.0.0.1:18789",
+      url: "ws://127.0.0.1:18889",
       token: "shared-auth-token",
     });
 
@@ -353,7 +353,7 @@ describe("GatewayBrowserClient", () => {
   it("treats IPv6 loopback as trusted for bounded device-token retry", async () => {
     vi.useFakeTimers();
     const client = new GatewayBrowserClient({
-      url: "ws://[::1]:18789",
+      url: "ws://[::1]:18889",
       token: "shared-auth-token",
     });
 
@@ -411,7 +411,7 @@ describe("GatewayBrowserClient", () => {
     localStorage.clear();
 
     const client = new GatewayBrowserClient({
-      url: "ws://127.0.0.1:18789",
+      url: "ws://127.0.0.1:18889",
       token: "shared-auth-token",
     });
 
@@ -451,7 +451,7 @@ describe("GatewayBrowserClient", () => {
     localStorage.clear();
 
     const client = new GatewayBrowserClient({
-      url: "ws://127.0.0.1:18789",
+      url: "ws://127.0.0.1:18889",
     });
 
     client.start();
